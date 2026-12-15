@@ -1,0 +1,45 @@
+{
+  "name": "crawlora/bluesky",
+  "description": "PHP client for Crawlora's hosted Bluesky API. Access public profiles, feeds, social graphs, post threads, and trending topics.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "bluesky",
+    "bluesky-api",
+    "bluesky-scraper",
+    "bluesky-data",
+    "bluesky-public-profiles",
+    "bluesky-feeds",
+    "bluesky-social-graphs",
+    "bluesky-post-threads",
+    "bluesky-trending-topics"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Bluesky\\": "src/Crawlora/Bluesky/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Bluesky\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=bluesky-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-bluesky",
+    "docs": "https://github.com/Crawlora-org/crawlora-bluesky/blob/main/php/README.md"
+  }
+}

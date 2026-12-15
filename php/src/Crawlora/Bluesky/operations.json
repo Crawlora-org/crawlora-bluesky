@@ -1,0 +1,546 @@
+{
+  "platform": "bluesky",
+  "operationCount": 11,
+  "operationIds": [
+    "bluesky-author-feed",
+    "bluesky-followers",
+    "bluesky-follows",
+    "bluesky-post-likes",
+    "bluesky-post-quotes",
+    "bluesky-post-reposted-by",
+    "bluesky-post-thread",
+    "bluesky-posts",
+    "bluesky-profile",
+    "bluesky-search-actors",
+    "bluesky-trending-topics"
+  ],
+  "methods": {
+    "author_feed": "bluesky-author-feed",
+    "followers": "bluesky-followers",
+    "follows": "bluesky-follows",
+    "post_likes": "bluesky-post-likes",
+    "post_quotes": "bluesky-post-quotes",
+    "post_reposted_by": "bluesky-post-reposted-by",
+    "post_thread": "bluesky-post-thread",
+    "posts": "bluesky-posts",
+    "profile": "bluesky-profile",
+    "search_actors": "bluesky-search-actors",
+    "trending_topics": "bluesky-trending-topics"
+  },
+  "operations": {
+    "bluesky-author-feed": {
+      "id": "bluesky-author-feed",
+      "method": "GET",
+      "path": "/bluesky/author-feed",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "actor",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "A handle (e.g. bsky.app) or DID",
+          "in": "query",
+          "name": "actor",
+          "required": true,
+          "type": "string",
+          "x-example": "bsky.app"
+        },
+        {
+          "description": "Page size, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 25
+        },
+        {
+          "description": "Pagination cursor from a previous response's cursor field",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "bluesky-followers": {
+      "id": "bluesky-followers",
+      "method": "GET",
+      "path": "/bluesky/followers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "actor",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "A handle (e.g. bsky.app) or DID",
+          "in": "query",
+          "name": "actor",
+          "required": true,
+          "type": "string",
+          "x-example": "bsky.app"
+        },
+        {
+          "description": "Page size, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 25
+        },
+        {
+          "description": "Pagination cursor from a previous response's cursor field",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "bluesky-follows": {
+      "id": "bluesky-follows",
+      "method": "GET",
+      "path": "/bluesky/follows",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "actor",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "A handle (e.g. bsky.app) or DID",
+          "in": "query",
+          "name": "actor",
+          "required": true,
+          "type": "string",
+          "x-example": "bsky.app"
+        },
+        {
+          "description": "Page size, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 25
+        },
+        {
+          "description": "Pagination cursor from a previous response's cursor field",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "bluesky-post-likes": {
+      "id": "bluesky-post-likes",
+      "method": "GET",
+      "path": "/bluesky/post-likes",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "uri",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "The post's at:// URI",
+          "in": "query",
+          "name": "uri",
+          "required": true,
+          "type": "string",
+          "x-example": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6oveex3ii2l"
+        },
+        {
+          "default": 25,
+          "description": "Page size, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Pagination cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "bluesky-post-quotes": {
+      "id": "bluesky-post-quotes",
+      "method": "GET",
+      "path": "/bluesky/post-quotes",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "uri",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "The quoted post's at:// URI",
+          "in": "query",
+          "name": "uri",
+          "required": true,
+          "type": "string",
+          "x-example": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6oveex3ii2l"
+        },
+        {
+          "default": 25,
+          "description": "Page size, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Pagination cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "bluesky-post-reposted-by": {
+      "id": "bluesky-post-reposted-by",
+      "method": "GET",
+      "path": "/bluesky/post-reposted-by",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "uri",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "The post's at:// URI",
+          "in": "query",
+          "name": "uri",
+          "required": true,
+          "type": "string",
+          "x-example": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6oveex3ii2l"
+        },
+        {
+          "default": 25,
+          "description": "Page size, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Pagination cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "bluesky-post-thread": {
+      "id": "bluesky-post-thread",
+      "method": "GET",
+      "path": "/bluesky/post-thread",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "uri",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "depth",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "The post's at:// URI, e.g. from an author-feed or search-actors result's post uri field",
+          "in": "query",
+          "name": "uri",
+          "required": true,
+          "type": "string",
+          "x-example": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6oveex3ii2l"
+        },
+        {
+          "description": "Reply-tree depth, 1-10",
+          "in": "query",
+          "name": "depth",
+          "type": "integer",
+          "x-example": 6
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "bluesky-posts": {
+      "id": "bluesky-posts",
+      "method": "GET",
+      "path": "/bluesky/posts",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "uris",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "collectionFormat": "csv",
+          "description": "One or more at:// post URIs (1-25); repeat the parameter for multiple URIs",
+          "in": "query",
+          "items": {
+            "type": "string"
+          },
+          "name": "uris",
+          "required": true,
+          "type": "array",
+          "x-example": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6oveex3ii2l"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "bluesky-profile": {
+      "id": "bluesky-profile",
+      "method": "GET",
+      "path": "/bluesky/profile",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "actor",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "A handle (e.g. bsky.app) or DID (e.g. did:plc:z72i7hdynmk6r22z27h6tvur)",
+          "in": "query",
+          "name": "actor",
+          "required": true,
+          "type": "string",
+          "x-example": "bsky.app"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "bluesky-search-actors": {
+      "id": "bluesky-search-actors",
+      "method": "GET",
+      "path": "/bluesky/search-actors",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "news"
+        },
+        {
+          "description": "Page size, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 25
+        },
+        {
+          "description": "Pagination cursor from a previous response's cursor field",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "bluesky-trending-topics": {
+      "id": "bluesky-trending-topics",
+      "method": "GET",
+      "path": "/bluesky/trending-topics",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
