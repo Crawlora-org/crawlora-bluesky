@@ -1,0 +1,1380 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.Actor": {
+      "properties": {
+        "avatar_url": {
+          "example": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+          "type": "string"
+        },
+        "created_at": {
+          "example": "2023-04-12T04:53:57.057Z",
+          "type": "string"
+        },
+        "description": {
+          "example": "official Bluesky account",
+          "type": "string"
+        },
+        "did": {
+          "example": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "type": "string"
+        },
+        "display_name": {
+          "example": "Bluesky",
+          "type": "string"
+        },
+        "handle": {
+          "example": "bsky.app",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.AuthorFeedResponse": {
+      "properties": {
+        "cursor": {
+          "example": "1234567890::bafyabc",
+          "type": "string"
+        },
+        "posts": {
+          "items": {
+            "$ref": "#/definitions/bluesky.Post"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.FollowersResponse": {
+      "properties": {
+        "cursor": {
+          "example": "did:plc:abc123",
+          "type": "string"
+        },
+        "followers": {
+          "items": {
+            "$ref": "#/definitions/bluesky.Actor"
+          },
+          "type": "array"
+        },
+        "subject": {
+          "$ref": "#/definitions/bluesky.Actor"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.FollowsResponse": {
+      "properties": {
+        "cursor": {
+          "example": "did:plc:abc123",
+          "type": "string"
+        },
+        "follows": {
+          "items": {
+            "$ref": "#/definitions/bluesky.Actor"
+          },
+          "type": "array"
+        },
+        "subject": {
+          "$ref": "#/definitions/bluesky.Actor"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.Post": {
+      "properties": {
+        "author": {
+          "$ref": "#/definitions/bluesky.Actor"
+        },
+        "cid": {
+          "example": "bafyreicnt42y6vo6pfpvyro234ac4o6ijug6adwwrh7awflgrqlt4zibxq",
+          "type": "string"
+        },
+        "created_at": {
+          "example": "2024-10-17T07:06:51.491Z",
+          "type": "string"
+        },
+        "external": {
+          "$ref": "#/definitions/bluesky.PostEmbedExternal"
+        },
+        "images": {
+          "items": {
+            "$ref": "#/definitions/bluesky.PostEmbedImage"
+          },
+          "type": "array"
+        },
+        "indexed_at": {
+          "example": "2024-10-17T07:06:51.491Z",
+          "type": "string"
+        },
+        "langs": {
+          "example": [
+            "en"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "like_count": {
+          "example": 63579,
+          "type": "integer"
+        },
+        "quote_count": {
+          "example": 705,
+          "type": "integer"
+        },
+        "quoted_post_uri": {
+          "example": "at://did:plc:.../app.bsky.feed.post/...",
+          "type": "string"
+        },
+        "reply_count": {
+          "example": 8545,
+          "type": "integer"
+        },
+        "repost_count": {
+          "example": 9534,
+          "type": "integer"
+        },
+        "text": {
+          "example": "Welcome to Bluesky!",
+          "type": "string"
+        },
+        "uri": {
+          "example": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6oveex3ii2l",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.PostActorsResponse": {
+      "properties": {
+        "actors": {
+          "items": {
+            "$ref": "#/definitions/bluesky.Actor"
+          },
+          "type": "array"
+        },
+        "cursor": {
+          "example": "25",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.PostEmbedExternal": {
+      "properties": {
+        "description": {
+          "example": "A short description of the linked page.",
+          "type": "string"
+        },
+        "thumb_url": {
+          "example": "https://cdn.bsky.app/img/feed_thumbnail/plain/...",
+          "type": "string"
+        },
+        "title": {
+          "example": "An Article Title",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://example.com/article",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.PostEmbedImage": {
+      "properties": {
+        "alt": {
+          "example": "a photo of a gnome",
+          "type": "string"
+        },
+        "fullsize_url": {
+          "example": "https://cdn.bsky.app/img/feed_fullsize/plain/...",
+          "type": "string"
+        },
+        "thumb_url": {
+          "example": "https://cdn.bsky.app/img/feed_thumbnail/plain/...",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.PostQuotesResponse": {
+      "properties": {
+        "cursor": {
+          "example": "25",
+          "type": "string"
+        },
+        "posts": {
+          "items": {
+            "$ref": "#/definitions/bluesky.Post"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.PostThreadResponse": {
+      "properties": {
+        "thread": {
+          "$ref": "#/definitions/bluesky.ThreadPost"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.PostsResponse": {
+      "properties": {
+        "posts": {
+          "items": {
+            "$ref": "#/definitions/bluesky.Post"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.Profile": {
+      "properties": {
+        "avatar_url": {
+          "example": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+          "type": "string"
+        },
+        "banner_url": {
+          "example": "https://cdn.bsky.app/img/banner/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreichzyovokfzmymz36p5jibbjrhsur6n7hjnzxrpbt5jaydp2szvna",
+          "type": "string"
+        },
+        "created_at": {
+          "example": "2023-04-12T04:53:57.057Z",
+          "type": "string"
+        },
+        "description": {
+          "example": "official Bluesky account",
+          "type": "string"
+        },
+        "did": {
+          "example": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "type": "string"
+        },
+        "display_name": {
+          "example": "Bluesky",
+          "type": "string"
+        },
+        "followers_count": {
+          "example": 34416262,
+          "type": "integer"
+        },
+        "follows_count": {
+          "example": 11,
+          "type": "integer"
+        },
+        "handle": {
+          "example": "bsky.app",
+          "type": "string"
+        },
+        "indexed_at": {
+          "example": "2025-10-27T21:05:26.152Z",
+          "type": "string"
+        },
+        "posts_count": {
+          "example": 804,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.SearchActorsResponse": {
+      "properties": {
+        "actors": {
+          "items": {
+            "$ref": "#/definitions/bluesky.Actor"
+          },
+          "type": "array"
+        },
+        "cursor": {
+          "example": "25",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.ThreadPost": {
+      "properties": {
+        "post": {
+          "$ref": "#/definitions/bluesky.Post"
+        },
+        "replies": {
+          "items": {
+            "$ref": "#/definitions/bluesky.ThreadPost"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.TrendingTopic": {
+      "properties": {
+        "link": {
+          "example": "/profile/trending.bsky.app/feed/821883116",
+          "type": "string"
+        },
+        "topic": {
+          "example": "NFL Preseason",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.TrendingTopicsResponse": {
+      "properties": {
+        "suggested": {
+          "items": {
+            "$ref": "#/definitions/bluesky.TrendingTopic"
+          },
+          "type": "array"
+        },
+        "topics": {
+          "items": {
+            "$ref": "#/definitions/bluesky.TrendingTopic"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.authorFeedResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/bluesky.AuthorFeedResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.followersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/bluesky.FollowersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.followsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/bluesky.FollowsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.postActorsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/bluesky.PostActorsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.postQuotesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/bluesky.PostQuotesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.postThreadResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/bluesky.PostThreadResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.postsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/bluesky.PostsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.profileResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/bluesky.Profile"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.searchActorsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/bluesky.SearchActorsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "bluesky.trendingTopicsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/bluesky.TrendingTopicsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/bluesky/author-feed": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of a Bluesky account's posts, newest first, including text, engagement counts, and any attached images/link card/quoted post.",
+        "operationId": "bluesky-author-feed",
+        "parameters": [
+          {
+            "description": "A handle (e.g. bsky.app) or DID",
+            "in": "query",
+            "name": "actor",
+            "required": true,
+            "type": "string",
+            "x-example": "bsky.app"
+          },
+          {
+            "description": "Page size, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 25
+          },
+          {
+            "description": "Pagination cursor from a previous response's cursor field",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/bluesky.authorFeedResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "A Bluesky account's posts",
+        "tags": [
+          "bluesky"
+        ]
+      }
+    },
+    "/bluesky/followers": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of a Bluesky account's followers. `actor` is required and is a handle such as `bsky.app` or a DID. `limit` is 1 to 100 (default 25); pass the returned `cursor` back to continue. Each follower has `did`, `handle`, `display_name`, `description`, `avatar_url` and `created_at`, and `subject` describes the account itself.",
+        "operationId": "bluesky-followers",
+        "parameters": [
+          {
+            "description": "A handle (e.g. bsky.app) or DID",
+            "in": "query",
+            "name": "actor",
+            "required": true,
+            "type": "string",
+            "x-example": "bsky.app"
+          },
+          {
+            "description": "Page size, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 25
+          },
+          {
+            "description": "Pagination cursor from a previous response's cursor field",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/bluesky.followersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "A Bluesky account's followers",
+        "tags": [
+          "bluesky"
+        ]
+      }
+    },
+    "/bluesky/follows": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of the accounts a Bluesky account follows.",
+        "operationId": "bluesky-follows",
+        "parameters": [
+          {
+            "description": "A handle (e.g. bsky.app) or DID",
+            "in": "query",
+            "name": "actor",
+            "required": true,
+            "type": "string",
+            "x-example": "bsky.app"
+          },
+          {
+            "description": "Page size, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 25
+          },
+          {
+            "description": "Pagination cursor from a previous response's cursor field",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/bluesky.followsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Accounts a Bluesky account follows",
+        "tags": [
+          "bluesky"
+        ]
+      }
+    },
+    "/bluesky/post-likes": {
+      "get": {
+        "description": "Lists the accounts that liked a Bluesky post, identified by its `at://` post `uri`, which is required. `limit` defaults to 25 and is capped at 100; pass the returned `cursor` back for the next page. Each actor has `did`, `handle`, `display_name`, `description`, `avatar_url` and `created_at`.",
+        "operationId": "bluesky-post-likes",
+        "parameters": [
+          {
+            "description": "The post's at:// URI",
+            "in": "query",
+            "name": "uri",
+            "required": true,
+            "type": "string",
+            "x-example": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6oveex3ii2l"
+          },
+          {
+            "default": 25,
+            "description": "Page size, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Pagination cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/bluesky.postActorsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List actors who liked a Bluesky post",
+        "tags": [
+          "bluesky"
+        ]
+      }
+    },
+    "/bluesky/post-quotes": {
+      "get": {
+        "description": "Lists the Bluesky posts that quote a given post, identified by its `at://` post `uri`, which is required. `limit` defaults to 25 and is capped at 100; pass the returned `cursor` back for the next page. Each post has its `text`, `author`, `created_at`, `langs`, like, quote, reply and repost counts, `images` and `external` link card.",
+        "operationId": "bluesky-post-quotes",
+        "parameters": [
+          {
+            "description": "The quoted post's at:// URI",
+            "in": "query",
+            "name": "uri",
+            "required": true,
+            "type": "string",
+            "x-example": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6oveex3ii2l"
+          },
+          {
+            "default": 25,
+            "description": "Page size, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Pagination cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/bluesky.postQuotesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List quotes of a Bluesky post",
+        "tags": [
+          "bluesky"
+        ]
+      }
+    },
+    "/bluesky/post-reposted-by": {
+      "get": {
+        "description": "Lists the accounts that reposted a Bluesky post, identified by its `at://` post `uri`, which is required. `limit` defaults to 25 and is capped at 100; pass the returned `cursor` back for the next page. Each actor has `did`, `handle`, `display_name`, `description`, `avatar_url` and `created_at`.",
+        "operationId": "bluesky-post-reposted-by",
+        "parameters": [
+          {
+            "description": "The post's at:// URI",
+            "in": "query",
+            "name": "uri",
+            "required": true,
+            "type": "string",
+            "x-example": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6oveex3ii2l"
+          },
+          {
+            "default": 25,
+            "description": "Page size, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Pagination cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/bluesky.postActorsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List actors who reposted a Bluesky post",
+        "tags": [
+          "bluesky"
+        ]
+      }
+    },
+    "/bluesky/post-thread": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Bluesky post along with its nested replies (and, when the post is itself a reply, its parent chain), up to `depth` levels deep.",
+        "operationId": "bluesky-post-thread",
+        "parameters": [
+          {
+            "description": "The post's at:// URI, e.g. from an author-feed or search-actors result's post uri field",
+            "in": "query",
+            "name": "uri",
+            "required": true,
+            "type": "string",
+            "x-example": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6oveex3ii2l"
+          },
+          {
+            "description": "Reply-tree depth, 1-10",
+            "in": "query",
+            "name": "depth",
+            "type": "integer",
+            "x-example": 6
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/bluesky.postThreadResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "A Bluesky post and its reply tree",
+        "tags": [
+          "bluesky"
+        ]
+      }
+    },
+    "/bluesky/posts": {
+      "get": {
+        "description": "Returns public Bluesky posts for 1-25 at:// post URIs. Missing, deleted, or blocked posts are omitted when the public AppView omits them.",
+        "operationId": "bluesky-posts",
+        "parameters": [
+          {
+            "collectionFormat": "csv",
+            "description": "One or more at:// post URIs (1-25); repeat the parameter for multiple URIs",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "name": "uris",
+            "required": true,
+            "type": "array",
+            "x-example": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6oveex3ii2l"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/bluesky.postsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Look up Bluesky posts in a batch",
+        "tags": [
+          "bluesky"
+        ]
+      }
+    },
+    "/bluesky/profile": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Bluesky account's public profile: display name, description, avatar/banner images, and follower/follows/posts counts.",
+        "operationId": "bluesky-profile",
+        "parameters": [
+          {
+            "description": "A handle (e.g. bsky.app) or DID (e.g. did:plc:z72i7hdynmk6r22z27h6tvur)",
+            "in": "query",
+            "name": "actor",
+            "required": true,
+            "type": "string",
+            "x-example": "bsky.app"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/bluesky.profileResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "A Bluesky account's full public profile",
+        "tags": [
+          "bluesky"
+        ]
+      }
+    },
+    "/bluesky/search-actors": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Bluesky accounts matching a query against display name, handle, and profile description.",
+        "operationId": "bluesky-search-actors",
+        "parameters": [
+          {
+            "description": "Search text",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "news"
+          },
+          {
+            "description": "Page size, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 25
+          },
+          {
+            "description": "Pagination cursor from a previous response's cursor field",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/bluesky.searchActorsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Bluesky accounts",
+        "tags": [
+          "bluesky"
+        ]
+      }
+    },
+    "/bluesky/trending-topics": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Bluesky's current trending topics and suggested feeds, each with a link to its feed. This surface is less stable than the rest of this family -- Bluesky may change its shape without notice.",
+        "operationId": "bluesky-trending-topics",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/bluesky.trendingTopicsResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Bluesky's current trending topics",
+        "tags": [
+          "bluesky"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "bluesky"
+    }
+  ]
+}
